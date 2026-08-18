@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Data MCU - PT. Ching Luh Indonesia 2025</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <img src="logo-chingluh.png" alt="Logo PT. Ching Luh Indonesia" class="header__logo">
+            <h1 class="header__title">Portal Pengiriman Hasil MCU 2026</h1>
+            <p class="header__subtitle">JVB PT. Victory Chingluh Indonesia</p>
+        </header>
+
+        <div class="page-tabs">
+            <button id="tabInput" class="tab-button active"><span class="tab-icon">📝</span>Input Data Belum Menerima Hasil MCU</button>
+            <button id="tabStatus" class="tab-button"><span class="tab-icon">📦</span>Cek Status Pengiriman Hasil MCU</button>
+        </div>
+
+        <section id="formSection" class="page-section active-section">
+            <form id="mcuForm" class="form-card">
+            <div class="form-header">
+                <p class="form-header__note">⚠️*WAJIB DI ISI KARYAWAN*</p>
+            </div>
+
+            <div class="form-group">
+                <label for="nip_nik" class="form-label">NIP/NIK:</label>
+                <input type="text" id="nip_nik" name="nip_nik" class="form-input" placeholder="Masukkan NIP atau NIK karyawan" required>
+            </div>
+
+            <div class="form-group">
+                <label for="nama_peserta" class="form-label">Nama Peserta:</label>
+                <input type="text" id="nama_peserta" name="nama_peserta" class="form-input" placeholder="Nama lengkap sesuai data perusahaan" required>
+            </div>
+
+            <div class="form-group">
+                <label for="departemen" class="form-label">Departemen:</label>
+                <input type="text" id="departemen" name="departemen" class="form-input" placeholder="Contoh: PPIC, Produksi, HR, QA, dll" required>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="tanggal_lahir" class="form-label">Tanggal Lahir:</label>
+                    <input type="date" id="tanggal_lahir" name="tanggal_lahir" class="form-input" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="jenis_kelamin" class="form-label">Jenis Kelamin:</label>
+                    <select id="jenis_kelamin" name="jenis_kelamin" class="form-input" required>
+                        <option value="">Pilih jenis kelamin</option>
+                        <option value="Laki-laki">Laki-laki</option>
+                        <option value="Perempuan">Perempuan</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="no_handphone" class="form-label">No Handphone:</label>
+                <input type="tel" id="no_handphone" name="no_handphone" class="form-input" placeholder="Cth: 081234567890 (whatsapp Aktif)" required>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-submit">
+                     SIMPAN DATA
+                </button>
+            </div>
+            
+            <p id="message" class="message-status"></p>
+        </form>
+        </section>
+
+        <section id="statusSection" class="page-section">
+            <div class="status-card">
+                <div class="status-header">
+                    <h2 class="section-title">Cek Status Pengiriman Hasil MCU</h2>
+                    <p class="status-note">Gunakan NIP/NIK untuk melihat status terakhir pengiriman hasil MCU.</p>
+                </div>
+                <form id="statusForm" class="status-form">
+                    <div class="form-group">
+                        <label for="status_nip_nik" class="form-label">NIP/NIK:</label>
+                        <input type="text" id="status_nip_nik" name="status_nip_nik" class="form-input" placeholder="Masukkan NIP atau NIK" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-secondary btn-status">CEK STATUS</button>
+                    </div>
+                    <div id="statusResult" class="status-result">Status akan muncul di sini setelah pencarian.</div>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
